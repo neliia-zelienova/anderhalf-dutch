@@ -5,3 +5,5 @@
 - email change functionality (with pendingEmail field)
 - ConfigModule.forRoot -> validate
 - user word status update (new, learning, review, relearning)
+- add option to see/learn irregular verbs
+- CI must start prisma migrate deploy before each image

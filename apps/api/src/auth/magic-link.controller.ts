@@ -7,7 +7,8 @@ import {
   SESSION_COOKIE_OPTIONS,
 } from '../constants/auth.constants.ts';
 import { EmailDto } from './dto/email.dto.ts';
-import { TokenDto } from './dto/token.dto.ts';
+import { SignInWithTokenDto } from './dto/sign-in-with-token.dto.ts';
+import { Language } from '@anderhalf/contracts/word';
 
 @Controller('auth/magic-link')
 export class MagicLinkController {
@@ -24,11 +25,11 @@ export class MagicLinkController {
   @Post('consume')
   @HttpCode(200)
   async consumeMagicLink(
-    @Body() body: TokenDto,
+    @Body() body: SignInWithTokenDto,
     @Res({ passthrough: true }) res: Response,
   ) {
-    const { token } = body;
-    const sessionToken = await this.signInService.signInWithMagicLink(token);
+    const { token, timezone, language } = body;
+    const sessionToken = await this.signInService.signInWithMagicLink(token, timezone, language);
     this.adapterHost.httpAdapter.setCookie(res, 'session', sessionToken, {
       ...SESSION_COOKIE_OPTIONS,
       maxAge: SESSION_TTL,

@@ -69,22 +69,34 @@ model User {
   name             String?
   createdAt        DateTime   @default(now())
   updatedAt        DateTime   @updatedAt
-  language         Language
   words            UserWord[]
-  desiredRetention Float      @default(0.9)
   wordsOwned       Word[]
   sessions         Session[]
+  settings         UserSettings?
+  studySessions    StudySession[]
+}
+
+model UserSettings {
+  id                 String   @id @default(uuid())
+  userId             String   @unique
+  language           Language
+  dailyLimit         Int      @default(10)
+  minNewPerDay       Int      @default(3)
+  leechThreshold     Int      @default(4)
+  desiredRetention   Float    @default(0.9)
+  timezone           String   @default("Europe/Amsterdam")
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Session {
-  id        String   @id
-  userId    String
-  createdAt DateTime @default(now())
-  expiresAt DateTime
-  lastActiveAt DateTime
-  metadata   Json?
-  mfa       Json?
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id            String   @id
+  userId        String
+  createdAt     DateTime @default(now())
+  expiresAt     DateTime
+  lastActiveAt  DateTime
+  metadata      Json?
+  mfa           Json?
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
 }
@@ -149,6 +161,7 @@ model UserWord {
   user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   word           Word           @relation(fields: [wordId], references: [id])
   reviewLogs     ReviewLog[]
+  studySessions  StudySession[]
 
   @@unique([userId, wordId])
   @@index([userId, dueAt])
@@ -176,4 +189,16 @@ model ReviewLog {
   scheduleStatus ScheduleStatus
   rating         Grade
   userWord       UserWord       @relation(fields: [userWordId], references: [id], onDelete: Cascade)
+}
+
+
+model StudySession {
+  id        String   @id @default(uuid())
+  date      DateTime @db.Date
+  userId    String
+  startedAt DateTime @default(now())
+  words     UserWord[]
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
 }
