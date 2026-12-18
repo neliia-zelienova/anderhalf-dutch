@@ -4,7 +4,7 @@ import { PrismaService } from '../prisma/prisma.service.ts';
 import { parsePaginateOptions, generateMeta } from '../common/pagination/utils.ts';
 import { Prisma } from '../generated/client.ts';
 import { CardState } from '../common/words/types/card-state.ts';
-import type { Language } from '@anderhalf/contracts/word';
+import { Language } from '@anderhalf/contracts/word';
 import { Order } from '@anderhalf/contracts/pagination';
 
 @Injectable()
@@ -13,7 +13,7 @@ export class UserWordsRepository {
         private readonly prismaService: PrismaService,
     ) {}
 
-    async getUserWords(userId: string, userLanguage: Language, query: UserWordsQueryDto) {
+    async getUserWords(userId: string, query: UserWordsQueryDto, userLanguage: Language = Language.en) {
         const { page, perPage, skip } = parsePaginateOptions(query);
         const { search, status, addedFrom, addedTo } = query;
         const trimSearch = search?.trim();

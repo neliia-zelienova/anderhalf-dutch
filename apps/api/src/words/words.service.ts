@@ -5,7 +5,7 @@ import { UserWordsRepository } from './user-words.repository.ts';
 import { CardState } from '../common/words/types/card-state.ts';
 import { FsrsService } from '../fsrs/fsrs.service.ts';
 import { WordsRepository } from './words.repository.ts';
-import type { Language } from '@anderhalf/contracts/word';
+import { Language } from '@anderhalf/contracts/word';
 
 @Injectable()
 export class WordsService {
@@ -15,12 +15,12 @@ export class WordsService {
         private readonly fsrsService: FsrsService,
     ) {}
 
-    async getGlobalWords(translationLanguage: Language, query: GlobalWordsQueryDto) {
+    async getGlobalWords(query: GlobalWordsQueryDto, translationLanguage: Language = Language.en) {
         return await this.wordsRepository.getWords(translationLanguage, query);
     }
 
     async getUserWords(user: User, query: UserWordsQueryDto) {
-        return await this.userWordsRepository.getUserWords(user.id, user.language, query);
+        return await this.userWordsRepository.getUserWords(user.id, query, user.settings?.language);
     }
 
     async addWordFromGlobalList(userId: string, wordId: string) {

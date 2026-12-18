@@ -82,5 +82,8 @@ const toUser = ({
   email,
   emailVerified,
   role: role as UserRole,
-  language: settings?.language as Language,
+  settings: settings ? {
+    ...settings,
+    language: settings.language as Language,
+  } : undefined
 });

@@ -14,7 +14,7 @@ export class WordsController {
 
     @Get('')
     async getGlobalWords(@CurrentUser() user: User, @Query() query: GlobalWordsQueryDto) {
-        return await this.wordsService.getGlobalWords(user.language, query);
+        return await this.wordsService.getGlobalWords(query, user.settings?.language);
     }
 
     @Get('me')
